@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC Directions Game (A1 Level)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f4f4;
+            margin: 20px;
+        }
+        .game-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .map-section img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .controls-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+        .controls-section label {
+            font-weight: bold;
+            color: #555;
+        }
+        .controls-section select, .controls-section button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .controls-section button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+        .controls-section button:hover {
+            background-color: #45a049;
+        }
+        .directions-section {
+            margin-top: 20px;
+            background-color: #e9f7ef;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #4CAF50;
+        }
+        .directions-section h2 {
+            color: #333;
+            margin-top: 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .directions-section p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #444;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>NYC Directions Challenge!</h1>
+
+        <div class="map-section">
+            <p style="text-align: center;">Look at the map to find your way!</p>
+            <img id="nycMap" src="new_york_map.jpg" alt="New York City Tourist Map with highlights">
+        </div>
+
+        <div class="controls-section">
+            <label for="startPoint">Start:</label>
+            <select id="startPoint">
+                <option value="">-- Choose a start --</option>
+                <option value="Times Square">Times Square</option>
+                <option value="Central Park">Central Park</option>
+                <option value="Empire State Building">Empire State Building (Poaige)</option>
+                <option value="Statue of Liberty">Statue of Liberty</option>
+                <option value="Brooklyn Bridge">Brooklyn Bridge</option>
+            </select>
+
+            <label for="destinationPoint">Destination:</label>
+            <select id="destinationPoint">
+                <option value="">-- Choose a destination --</option>
+                <option value="Times Square">Times Square</option>
+                <option value="Central Park">Central Park</option>
+                <option value="Empire State Building">Empire State Building (Poaige)</option>
+                <option value="Statue of Liberty">Statue of Liberty</option>
+                <option value="Brooklyn Bridge">Brooklyn Bridge</option>
+            </select>
+
+            <button id="getDirectionsBtn">Get Directions</button>
+        </div>
+
+        <div class="directions-section">
+            <h2>Your Directions:</h2>
+            <p id="directionsOutput">Select your start and destination, then click 'Get Directions'.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('getDirectionsBtn').addEventListener('click', function() {
+            const start = document.getElementById('startPoint').value;
+            const destination = document.getElementById('destinationPoint').value;
+            const output = document.getElementById('directionsOutput');
+
+            if (start === "" || destination === "") {
+                output.innerHTML = "<span class='error'>Please choose both a start and a destination.</span>";
+                return;
+            }
+
+            if (start === destination) {
+                output.innerHTML = "<span class='error'>You are already there! Please choose a different destination.</span>";
+                return;
+            }
+
+            // --- A1 Level Directions Logic ---
+            // This is where you can add more specific directions for different routes.
+            // Keep them simple, clear, and use repetitive phrases for A1 learners.
+
+            let directions = "";
+
+            if (start === "Times Square" && destination === "Central Park") {
+                directions = "1. Go straight from Times Square.<br>2. Walk past many tall buildings.<br>3. Turn right when you see Central Park.<br>4. Central Park is big and green! You are there.";
+            } else if (start === "Central Park" && destination === "Times Square") {
+                directions = "1. Go straight from Central Park.<br>2. Walk past many trees and buildings.<br>3. Turn left when you see the bright lights.<br>4. You are at Times Square. It's very busy!";
+            } else if (start === "Empire State Building" && destination === "Statue of Liberty") {
+                directions = "1. From the Empire State Building, go straight south.<br>2. Walk for a long time.<br>3. You need to take a boat to the Statue of Liberty.<br>4. The Statue of Liberty is on an island.";
+            } else if (start === "Statue of Liberty" && destination === "Empire State Building") {
+                directions = "1. Take a boat from the Statue of Liberty to Manhattan.<br>2. From the boat dock, go straight north.<br>3. Walk for a long time.<br>4. The Empire State Building is a very tall building. You are there.";
+            } else if (start === "Times Square" && destination === "Empire State Building") {
+                directions = "1. From Times Square, go straight.<br>2. Walk past some shops.<br>3. Turn left at the big street.<br>4. The Empire State Building is on your right.";
+            } else if (start === "Brooklyn Bridge" && destination === "Central Park") {
+                directions = "1. From Brooklyn Bridge, walk across the bridge to Manhattan.<br>2. Go straight north for a long time.<br>3. Walk past many buildings.<br>4. Central Park is a very big park. You are there.";
+            }
+            // Add more specific direction sets here for other combinations!
+            // Example:
+            // else if (start === "Central Park" && destination === "Brooklyn Bridge") {
+            //     directions = "1. From Central Park, go straight south.<br>2. Walk for a very long time.<br>3. You will see the Brooklyn Bridge in front of you.<br>4. Cross the bridge!";
+            // }
+
+            else {
+                directions = "Sorry, I don't have directions for this route yet! Try another one, or imagine your own!";
+            }
+
+            output.innerHTML = directions;
+        });
+    </script>
+
+</body>
+</html>
